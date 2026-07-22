@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Advocate Gaayatri Jaiswal- Justice. Integrity. Commitment.</title>
+
+<!-- ========================================================================
+     EDITABLE GUIDE (यहाँ से समझें कि क्या कहाँ बदलना है)
+     ------------------------------------------------------------------------
+     1) LOGO             -> class="logo-img"  src="images/logo.png"  (2 jagah: header + footer)
+     2) HERO BG IMAGE     -> CSS #hero background -> images/hero.png
+     3) ADVOCATE PHOTO    -> class="advocate-photo" src="images/advocate.jpg" (2 jagah: Home + About page)
+     4) CONTACT INFO      -> search "CONTACT INFO EDITABLE"
+     5) FORM -> EMAIL      -> search "formsubmit.co/" inside the Contact page's <form action=...>
+     6) PRIVACY/TERMS/DISCLAIMER TEXT -> inside #page-privacy / #page-terms / #page-disclaimer
+     7) COLORS            -> CSS variables at the top of <style> (:root)
+     8) PAGES              -> this is a single file; each "page" (Home/About/Contact/etc.)
+                              is a <div class="page" id="page-xxx">...</div>. Clicking a
+                              nav link shows/hides these divs with JavaScript - no reload,
+                              no separate files needed.
+     ==================================================================== -->
+
+<style>
+/* =====================================================================
+   YOUR LAW FIRM - SHARED STYLESHEET (used by every page)
+   EDITABLE: colors -> :root variables below
+   ===================================================================== */
+:root{
+  --navy:#0d1b3d;
+  --navy-light:#13234f;
+  --gold:#c9972f;
+  --gold-light:#e0b45a;
+  --cream:#f8f6f1;
+  --text-dark:#1c2333;
+  --text-muted:#6b7280;
+  --white:#ffffff;
+  --radius:10px;
+  --shadow:0 10px 30px rgba(13,27,61,.08);
+  --transition:.35s cubic-bezier(.4,0,.2,1);
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Segoe UI', Arial, sans-serif; color:var(--text-dark); background:var(--white); overflow-x:hidden;}
+h1,h2,h3,h4{font-family:'Georgia','Times New Roman',serif; color:var(--navy);}
+a{text-decoration:none; color:inherit;}
+ul{list-style:none;}
+img{max-width:100%; display:block;}
+section{padding:80px 6%;}
+.section-tag{display:inline-block; color:var(--gold); font-weight:700; letter-spacing:2px; font-size:.75rem; text-transform:uppercase; margin-bottom:8px;}
+.section-title{text-align:center; font-size:2.1rem; margin-bottom:10px; position:relative;}
+.section-title.center::after{content:''; display:block; width:60px; height:3px; background:var(--gold); margin:14px auto 0; border-radius:3px;}
+.btn{display:inline-flex; align-items:center; gap:8px; padding:12px 26px; border-radius:6px; font-weight:600; font-size:.92rem; cursor:pointer; border:2px solid transparent; transition:var(--transition); position:relative; overflow:hidden;}
+.btn::before{content:''; position:absolute; inset:0; background:rgba(255,255,255,.25); transform:translateX(-100%); transition:transform .5s ease;}
+.btn:hover::before{transform:translateX(100%);}
+.btn-gold{background:var(--gold); color:#fff;}
+.btn-gold:hover{background:var(--gold-light); transform:translateY(-3px); box-shadow:0 8px 18px rgba(201,151,47,.4);}
+.btn-whatsapp{background:#25d366; color:#fff;}
+.btn-whatsapp:hover{background:#2fe077; transform:translateY(-3px); box-shadow:0 8px 18px rgba(37,211,102,.4);}
+.btn-outline{background:transparent; border-color:rgba(255,255,255,.6); color:#fff;}
+.btn-outline:hover{background:#fff; color:var(--navy); transform:translateY(-3px);}
+
+/* ============ TOP BAR ============ */
+.topbar{background:var(--navy); color:#dbe1f0; font-size:.8rem; display:flex; justify-content:space-between; align-items:center; padding:8px 6%;}
+.topbar .left span{margin-right:22px;}
+.topbar .left span i{color:var(--gold); margin-right:6px;}
+.topbar .social a{display:inline-flex; align-items:center; justify-content:center; width:26px; height:26px; border:1px solid rgba(255,255,255,.3); border-radius:50%; margin-left:8px; font-size:.75rem; transition:var(--transition);}
+.topbar .social a:hover{background:var(--gold); border-color:var(--gold); transform:translateY(-2px);}
+
+/* ============ HEADER / NAV ============ */
+header.main-nav{display:flex; align-items:center; justify-content:space-between; padding:14px 6%; background:#fff; position:sticky; top:0; z-index:999; box-shadow:0 2px 12px rgba(0,0,0,.06);}
+.logo{display:flex; align-items:center; gap:12px;}
+.logo-img{width:46px; height:46px; object-fit:contain;}
+.logo-text h1{font-size:1.15rem; letter-spacing:1px; margin:0; color:var(--navy);}
+.logo-text p{font-size:.68rem; color:var(--gold); letter-spacing:1px; text-transform:uppercase;}
+nav.links{display:flex; gap:30px;}
+nav.links a{font-size:.92rem; font-weight:600; color:var(--text-dark); position:relative; padding:4px 0;}
+nav.links a::after{content:''; position:absolute; left:0; bottom:-2px; width:0; height:2px; background:var(--gold); transition:var(--transition);}
+nav.links a:hover::after, nav.links a.active::after{width:100%;}
+.call-now{background:var(--navy); color:#fff; padding:10px 20px; border-radius:6px; display:flex; align-items:center; gap:10px; font-size:.85rem; transition:var(--transition);}
+.call-now:hover{background:var(--gold);}
+.call-now .num{font-weight:700;}
+.hamburger{display:none; flex-direction:column; gap:5px; cursor:pointer;}
+.hamburger span{width:26px; height:3px; background:var(--navy); border-radius:2px;}
+
+/* ============ PAGE BANNER (for inner pages) ============ */
+.page-banner{
+  background:linear-gradient(90deg, rgba(13,27,61,.94), rgba(13,27,61,.8)), url('advocate.jpeg') center/cover no-repeat;
+  color:#fff; padding:70px 6% 50px; text-align:center;
+}
+.page-banner h1{color:#fff; font-size:2.2rem; margin-bottom:10px;}
+.page-banner .crumbs{color:var(--gold-light); font-size:.85rem;}
+.page-banner .crumbs a{color:#fff;}
+.page-banner .crumbs a:hover{color:var(--gold-light);}
+
+/* ============ HERO (home page) ============ */
+#hero{position:relative; min-height:640px; display:flex; align-items:center; background:linear-gradient(90deg, rgba(13,27,61,.92) 30%, rgba(13,27,61,.55) 75%), url('header.png') center/cover no-repeat; color:#fff; padding:60px 6%;}
+.hero-content{max-width:640px; position:relative; z-index:2;}
+.hero-content .section-tag{opacity:0; animation:fadeUp .8s .1s forwards;}
+.hero-content h2{font-size:2.9rem; line-height:1.2; color:#fff; margin-bottom:18px; opacity:0; animation:fadeUp .8s .3s forwards;}
+.hero-content h2 span{color:var(--gold-light);}
+.hero-content p{color:#d7dbe8; margin-bottom:28px; font-size:1rem; line-height:1.7; max-width:520px; opacity:0; animation:fadeUp .8s .5s forwards;}
+.hero-btns{display:flex; flex-wrap:wrap; gap:14px; opacity:0; animation:fadeUp .8s .7s forwards;}
+@keyframes fadeUp{from{opacity:0; transform:translateY(30px);} to{opacity:1; transform:translateY(0);}}
+
+/* ============ ABOUT ADVOCATE ============ */
+.about-wrap{display:flex; gap:60px; align-items:center; flex-wrap:wrap;}
+.about-img{flex:1; min-width:280px; text-align:center;}
+.advocate-photo{width:100%; max-width:380px; border-radius:var(--radius); box-shadow:var(--shadow); margin:0 auto; transition:transform .5s ease;}
+.about-img:hover .advocate-photo{transform:scale(1.03);}
+.about-text{flex:1.3; min-width:300px;}
+.about-text p{color:var(--text-muted); line-height:1.8; margin:16px 0 28px;}
+.stats{display:flex; gap:30px; flex-wrap:wrap; border-bottom:1px solid #eee; padding-bottom:26px; margin-bottom:20px;}
+.stat h3{color:var(--gold); font-size:1.7rem;}
+.stat p{color:var(--text-muted); font-size:.82rem; margin:0;}
+.courts p{color:var(--text-muted); font-size:.9rem;}
+.courts strong{display:block; color:var(--navy); margin-bottom:6px;}
+
+/* ============ PRACTICE AREAS ============ */
+.practice-areas{background:var(--cream);}
+.pa-grid{display:grid; grid-template-columns:repeat(5,1fr); gap:22px; margin-top:46px;}
+.pa-card{background:#fff; border-radius:var(--radius); padding:32px 18px; text-align:center; box-shadow:var(--shadow); transition:var(--transition); cursor:pointer;}
+.pa-card:hover{transform:translateY(-10px); box-shadow:0 18px 34px rgba(13,27,61,.14); background:var(--navy);}
+.pa-card:hover h4, .pa-card:hover p{color:#fff;}
+.pa-icon{width:56px; height:56px; margin:0 auto 16px; border-radius:50%; background:rgba(201,151,47,.12); display:flex; align-items:center; justify-content:center; font-size:1.5rem; color:var(--gold); transition:var(--transition);}
+.pa-card:hover .pa-icon{background:var(--gold); color:#fff; transform:rotate(360deg);}
+.pa-card h4{font-size:1rem; margin-bottom:8px; transition:var(--transition);}
+.pa-card p{font-size:.8rem; color:var(--text-muted); transition:var(--transition);}
+
+/* ============ WHY CHOOSE US ============ */
+.why-us{background:var(--navy); color:#fff; text-align:center;}
+.why-us .section-title{color:#fff;}
+.wc-grid{display:grid; grid-template-columns:repeat(6,1fr); gap:26px; margin-top:46px;}
+.wc-item{padding:10px;}
+.wc-icon{width:60px; height:60px; margin:0 auto 14px; border:2px solid var(--gold); border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:1.4rem; color:var(--gold-light); transition:var(--transition);}
+.wc-item:hover .wc-icon{background:var(--gold); color:#fff; transform:scale(1.12) rotate(-8deg);}
+.wc-item p{font-size:.85rem; font-weight:600;}
+
+/* ============ OUR PROCESS ============ */
+.process-flow{display:flex; align-items:flex-start; justify-content:center; gap:0; margin-top:50px; flex-wrap:wrap;}
+.process-step{width:150px; text-align:center; position:relative;}
+.step-circle{width:76px; height:76px; border-radius:50%; border:2px solid var(--gold); background:#fff; display:flex; align-items:center; justify-content:center; margin:0 auto 14px; font-size:1.4rem; color:var(--navy); transition:var(--transition); box-shadow:var(--shadow);}
+.process-step:hover .step-circle{background:var(--gold); color:#fff; transform:translateY(-6px);}
+.process-step h5{color:var(--gold); font-size:.75rem; letter-spacing:1px; margin-bottom:4px;}
+.process-step h4{font-size:.95rem; margin-bottom:6px;}
+.process-step p{font-size:.78rem; color:var(--text-muted);}
+.arrow{align-self:center; font-size:1.4rem; color:var(--gold); margin:30px 6px 0;}
+
+/* ============ TESTIMONIALS ============ */
+.testi-track{display:flex; gap:24px; overflow:hidden; margin-top:46px; scroll-behavior:smooth;}
+.testi-card{min-width:calc(33.333% - 16px); background:var(--cream); border-radius:var(--radius); padding:30px; box-shadow:var(--shadow); transition:var(--transition);}
+.testi-card:hover{transform:translateY(-6px); box-shadow:0 14px 28px rgba(13,27,61,.12);}
+.stars{color:var(--gold); margin-bottom:14px; letter-spacing:2px;}
+.testi-card p.quote{color:var(--text-dark); font-style:italic; line-height:1.7; margin-bottom:18px;}
+.testi-author strong{display:block; color:var(--navy);}
+.testi-author span{font-size:.8rem; color:var(--text-muted);}
+.testi-nav{display:flex; justify-content:center; gap:16px; align-items:center; margin-top:26px;}
+.testi-nav button{width:38px; height:38px; border-radius:50%; border:1px solid var(--gold); background:#fff; color:var(--gold); cursor:pointer; transition:var(--transition); font-size:1rem;}
+.testi-nav button:hover{background:var(--gold); color:#fff;}
+.dots{display:flex; gap:8px;}
+.dots span{width:8px; height:8px; border-radius:50%; background:#ddd; transition:var(--transition);}
+.dots span.active{background:var(--gold); width:22px; border-radius:5px;}
+
+/* ============ FAQ + CTA CARD ============ */
+.faq-wrap{display:flex; gap:40px; align-items:flex-start; flex-wrap:wrap; margin-top:46px;}
+.faq-list{flex:1.6; min-width:300px;}
+.faq-item{border:1px solid #eee; border-radius:8px; margin-bottom:12px; overflow:hidden;}
+.faq-q{display:flex; justify-content:space-between; align-items:center; padding:16px 20px; cursor:pointer; font-weight:600; font-size:.92rem; background:#fff; transition:var(--transition);}
+.faq-q:hover{background:var(--cream);}
+.faq-q i{transition:transform .35s ease; color:var(--gold);}
+.faq-item.open .faq-q i{transform:rotate(180deg);}
+.faq-a{max-height:0; overflow:hidden; transition:max-height .4s ease; background:#fff; padding:0 20px;}
+.faq-item.open .faq-a{max-height:200px; padding:0 20px 18px;}
+.faq-a p{color:var(--text-muted); font-size:.88rem; line-height:1.7;}
+.faq-cta{flex:1; min-width:260px; background:var(--cream); border-radius:var(--radius); padding:34px; text-align:center; box-shadow:var(--shadow);}
+.faq-cta .icon-circle{width:70px; height:70px; border-radius:50%; background:#fff; display:flex; align-items:center; justify-content:center; margin:0 auto 18px; color:var(--gold); font-size:1.6rem; box-shadow:var(--shadow);}
+.faq-cta h4{margin-bottom:10px;}
+.faq-cta p{color:var(--text-muted); font-size:.88rem; margin-bottom:20px;}
+
+/* ============ CONTACT ============ */
+.contact-section{background:var(--navy); color:#fff;}
+.contact-section .section-tag{color:var(--gold-light);}
+.contact-wrap{display:flex; gap:50px; flex-wrap:wrap; margin-top:20px;}
+.contact-info{flex:1; min-width:260px;}
+.contact-info li{display:flex; gap:14px; margin-bottom:20px; font-size:.92rem; align-items:flex-start;}
+.contact-info li i{color:var(--gold); font-size:1rem; margin-top:3px;}
+.contact-form{flex:1.4; min-width:300px;}
+.form-row{display:flex; gap:16px; margin-bottom:16px; flex-wrap:wrap;}
+.form-row input, .contact-form textarea{flex:1; min-width:200px; padding:13px 16px; border:none; border-radius:6px; background:#16255a; color:#fff; font-size:.9rem; outline:none; transition:var(--transition);}
+.form-row input::placeholder, .contact-form textarea::placeholder{color:#9aa4c4;}
+.form-row input:focus, .contact-form textarea:focus{box-shadow:0 0 0 2px var(--gold);}
+.contact-form textarea{width:100%; margin-bottom:16px; resize:vertical; min-height:110px;}
+.map-box iframe, .map-box .map-placeholder{width:100%; height:250px; border:0; border-radius:var(--radius); filter:grayscale(20%);}
+.map-placeholder{background:#dfe3ea url('images/map-placeholder.png') center/cover no-repeat; display:flex; align-items:center; justify-content:center; color:#333;}
+.form-msg{margin-top:14px; font-size:.88rem; padding:10px 14px; border-radius:6px; display:none;}
+.form-msg.success{display:block; background:rgba(37,211,102,.15); color:#7CFFB2; border:1px solid rgba(37,211,102,.4);}
+.form-msg.error{display:block; background:rgba(220,53,69,.15); color:#ff9aa5; border:1px solid rgba(220,53,69,.4);}
+
+/* ============ LEGAL / TEXT PAGES ============ */
+.legal-content{max-width:820px; margin:0 auto;}
+.legal-content h2{margin:28px 0 12px; font-size:1.35rem;}
+.legal-content h2:first-child{margin-top:0;}
+.legal-content p, .legal-content li{color:var(--text-muted); line-height:1.85; font-size:.95rem; margin-bottom:10px;}
+.legal-content ul{padding-left:22px; list-style:disc;}
+.legal-content .updated{color:var(--gold); font-size:.82rem; font-weight:600; margin-bottom:30px; display:block;}
+
+/* ============ FOOTER ============ */
+footer{background:#091531; color:#c7cde3; padding:60px 6% 0;}
+.footer-grid{display:grid; grid-template-columns:1.4fr 1fr 1fr 1.2fr; gap:40px; padding-bottom:40px; border-bottom:1px solid rgba(255,255,255,.08);}
+.footer-grid h4{color:#fff; margin-bottom:16px; font-size:1rem;}
+.footer-grid p{font-size:.85rem; line-height:1.7;}
+.footer-grid li{margin-bottom:10px; font-size:.85rem;}
+.footer-grid li a:hover{color:var(--gold-light); padding-left:4px; transition:var(--transition);}
+.footer-social{display:flex; gap:10px; margin:14px 0 20px;}
+.footer-social a{width:32px; height:32px; border-radius:50%; border:1px solid rgba(255,255,255,.25); display:flex; align-items:center; justify-content:center; transition:var(--transition); font-size:.8rem;}
+.footer-social a:hover{background:var(--gold); border-color:var(--gold); transform:translateY(-3px);}
+.newsletter{display:flex; margin-top:8px;}
+.newsletter input{flex:1; padding:11px 14px; border:none; border-radius:6px 0 0 6px; font-size:.85rem;}
+.newsletter button{padding:0 18px; border:none; background:var(--gold); color:#fff; border-radius:0 6px 6px 0; cursor:pointer; transition:var(--transition);}
+.newsletter button:hover{background:var(--gold-light);}
+.footer-bottom{display:flex; justify-content:space-between; align-items:center; padding:20px 0; font-size:.8rem; flex-wrap:wrap; gap:12px;}
+.footer-bottom .legal-links a{margin-right:16px; color:#9aa4c4;}
+.footer-bottom .legal-links a:hover{color:var(--gold-light);}
+.floating-btns{position:fixed; right:22px; bottom:22px; display:flex; flex-direction:column; gap:12px; z-index:999;}
+.floating-btns a{width:52px; height:52px; border-radius:50%; display:flex; align-items:center; justify-content:center; color:#fff; font-size:1.3rem; box-shadow:0 8px 20px rgba(0,0,0,.25); transition:var(--transition); animation:pulse 2.4s infinite;}
+.floating-btns a.wa{background:#25d366;}
+.floating-btns a.call{background:var(--gold);}
+.floating-btns a:hover{transform:scale(1.1); animation:none;}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.5);}70%{box-shadow:0 0 0 14px rgba(37,211,102,0);}100%{box-shadow:0 0 0 0 rgba(37,211,102,0);}}
+
+/* ============ SCROLL REVEAL ============ */
+.reveal{opacity:0; transform:translateY(40px); transition:opacity .8s ease, transform .8s ease;}
+.reveal.show{opacity:1; transform:translateY(0);}
+
+/* ============ RESPONSIVE ============ */
+@media(max-width:1024px){
+  .pa-grid{grid-template-columns:repeat(3,1fr);}
+  .wc-grid{grid-template-columns:repeat(3,1fr);}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+}
+@media(max-width:768px){
+  .topbar{display:none;}
+  nav.links{position:fixed; top:0; right:-100%; height:100vh; width:70%; background:#fff; flex-direction:column; padding:100px 30px; gap:26px; transition:right .4s ease; box-shadow:-6px 0 20px rgba(0,0,0,.1);}
+  nav.links.active{right:0;}
+  .hamburger{display:flex;}
+  .call-now{display:none;}
+  .hero-content h2{font-size:2.1rem;}
+  .about-wrap{flex-direction:column;}
+  .pa-grid{grid-template-columns:repeat(2,1fr);}
+  .wc-grid{grid-template-columns:repeat(2,1fr);}
+  .process-flow{flex-direction:column; align-items:center;}
+  .arrow{transform:rotate(90deg); margin:6px 0;}
+  .testi-card{min-width:100%;}
+  .footer-grid{grid-template-columns:1fr;}
+}
+
+
+/* ===== SPA PAGE SWITCHER ===== */
+.page{display:none;}
+.page.active{display:block;}
+
+</style>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<link rel="icon" type="jpeg" href="logo.jpeg" sizes="32x32">
+<body>
+
+<!-- ============ TOP BAR ============ -->
+<div class="topbar">
+  <div class="left">
+    <span><i class="fa-regular fa-clock"></i>Mon - Sat 10:00 AM - 07:00 PM</span>
+    <span><i class="fa-regular fa-envelope"></i>adv.gayatrijaiswal06@gmail.com</span> <!-- CONTACT INFO EDITABLE -->
+  </div>
+  <div class="social">
+    Follow Us:
+    <a href="https://www.facebook.com/share/1FtKc7svSB/"><i class="fa-brands fa-facebook-f"></i></a>
+    <a href="https://www.instagram.com/legally_black_attire/"><i class="fa-brands fa-instagram"></i></a>
+    <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+    <a href="#"><i class="fa-brands fa-youtube"></i></a>
+    <a href="#"><i class="fa-brands fa-twitter"></i></a>
+  </div>
+</div>
+
+<!-- ============ HEADER ============ -->
+<header class="main-nav">
+  <a href="#" data-page="home" class="logo">
+    <!-- LOGO EDITABLE: replace images/logo.png with your logo -->
+    <img src="logo.jpeg" alt="Law Firm Logo" class="logo-img">
+    <div class="logo-text">
+      <h1>Advocate Gaayatri Jaiswal</h1>
+      <p>Justice. Integrity. Commitment.</p>
+    </div>
+  </a>
+  <nav class="links" id="navLinks">
+    <a href="#" data-page="home" class="active">Home</a>
+    <a href="#" data-page="about">About</a>
+    <a href="#" data-page="practice">Practice Areas</a>
+    <a href="#" data-page="why">Why Choose Us</a>
+    <a href="#" data-page="testimonials">Testimonials</a>
+    <a href="#" data-page="faq">FAQ</a>
+    <a href="#" data-page="contact">Contact</a>
+  </nav>
+  <a href="tel:+9192848 04469" class="call-now">
+    <i class="fa-solid fa-phone"></i>
+    <span>Call Now<br><span class="num">+91 92848 04469</span></span> <!-- CONTACT INFO EDITABLE -->
+  </a>
+  <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+</header>
+
+
+<div class="page active" id="page-home">
+<!-- ============ HERO ============ -->
+<section id="hero">
+  <div class="hero-content">
+    <span class="section-tag">&mdash; Protecting Your Rights, Fighting For Justice</span>
+    <h2>Reliable Legal Solutions Dedicated to <span>Your Success</span></h2>
+    <p>We provide professional legal assistance and representation with commitment, integrity and results.</p>
+    <div class="hero-btns">
+      <a href="tel:+9192848 04469" class="btn btn-gold"><i class="fa-solid fa-phone"></i> Call Now</a>
+      <a href="https://wa.me/92848 04469" class="btn btn-whatsapp"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+      <a href="mailto: adv.gayatrijaiswal06@gmail.com" class="btn btn-outline"><i class="fa-regular fa-envelope"></i> Email Us</a>
+      <a href="#" data-page="contact" class="btn btn-outline"><i class="fa-regular fa-calendar-check"></i> Book Consultation</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ADVOCATE (preview) ============ -->
+<section id="about">
+  <div class="about-wrap">
+    <div class="about-img reveal">
+      <img src="advocate.jpeg" alt="Advocate Photo" class="advocate-photo">
+    </div>
+    <div class="about-text reveal">
+      <span class="section-tag">About Advocate</span>
+      <h2 class="section-title">About Advocate Gaayatri Jaiswal</h2>
+      <p>Advocate Gaayatri Jaiswal is a dedicated legal professional with over 5 years of experience in providing ethical, practical, and client-focused legal services. She specializes in Civil, Criminal, Family, Consumer, Service Matters, and School Tribunal cases, offering legal consultation, drafting, documentation, negotiation, and court representation.
+
+Holding B.B.A., M.M.S., and LL.B. qualifications, she is also backed by 10+ years of Human Resources experience in the pharmaceutical industry, with expertise in labour laws, industrial relations, and dispute resolution. Her practice is built on integrity, confidentiality, and a commitment to protecting clients' rights while delivering effective legal solutions.</p>
+      <div class="stats">
+        <div class="stat"><h3 data-count="5">0</h3><p>Years of<br>Experience</p></div>
+        <div class="stat"><h3 data-count="100">0</h3><p>Clients<br>Represented</p></div>
+        <div class="stat"><h3 data-count="10">0</h3><p>Practice<br>Areas</p></div>
+        <div class="stat"><h3 data-count="100">0</h3><p>Client<br>Satisfaction</p></div>
+      </div>
+      <div class="courts">
+        <strong>Courts We Practice In:</strong>
+        <p>District Courts | High Courts | Supreme Court of India | Tribunals | NCLT | NCDRC</p>
+      </div>
+      <a href="#" data-page="about" class="btn btn-gold" style="margin-top:24px;"><i class="fa-solid fa-arrow-right"></i> Read Full Profile</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRACTICE AREAS ============ -->
+<section class="practice-areas" id="practice">
+  <span class="section-tag" style="display:block;text-align:center;">What We Offer</span>
+  <h2 class="section-title center">Practice Areas</h2>
+  <div class="pa-grid">
+    <div class="pa-card reveal"><div class="pa-icon"><i class="fa-solid fa-gavel"></i></div><h4>Criminal Law</h4><p>Bail, FIR, Trial, Appeals and all criminal matters.</p></div>
+    <div class="pa-card reveal"><div class="pa-icon"><i class="fa-solid fa-file-lines"></i></div><h4>Civil Law</h4><p>Civil suits, disputes, injunctions and more.</p></div>
+    <div class="pa-card reveal"><div class="pa-icon"><i class="fa-solid fa-people-roof"></i></div><h4>Family Law</h4><p>Divorce, child custody, maintenance, etc.</p></div>
+    <div class="pa-card reveal"><div class="pa-icon"><i class="fa-solid fa-building"></i></div><h4>Property Law</h4><p>Property disputes, sale deeds, agreements.</p></div>
+    <div class="pa-card reveal"><div class="pa-icon"><i class="fa-solid fa-handshake"></i></div><h4>Consumer Cases</h4><p>Consumer disputes, complaints and claims.</p></div>
+    <div class="pa-card reveal"><div class="pa-icon"><i class="fa-solid fa-city"></i></div><h4>Corporate Law</h4><p>Company registration, compliance and advisory.</p></div>
+    <div class="pa-card reveal"><div class="pa-icon"><i class="fa-solid fa-pen-nib"></i></div><h4>Documentation</h4><p>Drafting & vetting of agreements, notices.</p></div>
+    <div class="pa-card reveal"><div class="pa-icon"><i class="fa-solid fa-user-tie"></i></div><h4>Legal Consultation</h4><p>Personalized legal advice and guidance.</p></div>
+    <div class="pa-card reveal"><div class="pa-icon"><i class="fa-solid fa-book-quran"></i></div><h4>Muslim Law</h4><p>Nikah, Talaq, Khula, inheritance, etc.</p></div>
+    <div class="pa-card reveal"><div class="pa-icon"><i class="fa-solid fa-scale-balanced"></i></div><h4>Other Services</h4><p>Any other legal services as per your requirement.</p></div>
+  </div>
+</section>
+
+<!-- ============ WHY CHOOSE US ============ -->
+<section class="why-us" id="why">
+  <h2 class="section-title center">Why Choose Us?</h2>
+  <div class="wc-grid">
+    <div class="wc-item reveal"><div class="wc-icon"><i class="fa-solid fa-user-shield"></i></div><p>Experienced &amp; Dedicated Advocate</p></div>
+    <div class="wc-item reveal"><div class="wc-icon"><i class="fa-solid fa-scale-unbalanced"></i></div><p>Personalized Legal Solutions</p></div>
+    <div class="wc-item reveal"><div class="wc-icon"><i class="fa-solid fa-comments"></i></div><p>Transparent Communication</p></div>
+    <div class="wc-item reveal"><div class="wc-icon"><i class="fa-solid fa-sack-dollar"></i></div><p>Affordable Fees</p></div>
+    <div class="wc-item reveal"><div class="wc-icon"><i class="fa-solid fa-users-line"></i></div><p>Strong Legal Representation</p></div>
+    <div class="wc-item reveal"><div class="wc-icon"><i class="fa-solid fa-heart"></i></div><p>Client-Focused Approach</p></div>
+  </div>
+</section>
+
+<!-- ============ OUR PROCESS ============ -->
+<section id="process">
+  <span class="section-tag" style="display:block;text-align:center;">How We Work</span>
+  <h2 class="section-title center">Our Process</h2>
+  <div class="process-flow">
+    <div class="process-step reveal"><div class="step-circle"><i class="fa-solid fa-user"></i></div><h5>Step 1</h5><h4>Consultation</h4><p>Share your case details with us.</p></div>
+    <div class="arrow">&#8594;</div>
+    <div class="process-step reveal"><div class="step-circle"><i class="fa-regular fa-file-lines"></i></div><h5>Step 2</h5><h4>Case Analysis</h4><p>We analyze and evaluate your case.</p></div>
+    <div class="arrow">&#8594;</div>
+    <div class="process-step reveal"><div class="step-circle"><i class="fa-solid fa-scale-balanced"></i></div><h5>Step 3</h5><h4>Strategy</h4><p>We create the best legal strategy for you.</p></div>
+    <div class="arrow">&#8594;</div>
+    <div class="process-step reveal"><div class="step-circle"><i class="fa-solid fa-gavel"></i></div><h5>Step 4</h5><h4>Action</h4><p>We take legal action and represent you.</p></div>
+    <div class="arrow">&#8594;</div>
+    <div class="process-step reveal"><div class="step-circle"><i class="fa-solid fa-shield-halved"></i></div><h5>Step 5</h5><h4>Resolution</h4><p>We work for the best possible outcome.</p></div>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIALS (preview) ============ -->
+<section class="practice-areas" id="testimonials">
+  <span class="section-tag" style="display:block;text-align:center;">Testimonials</span>
+  <h2 class="section-title center">What Clients Say</h2>
+  <div class="testi-track" id="testiTrack">
+    <div class="testi-card"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p class="quote">"Excellent legal advice and support. Very professional and responsive."</p><div class="testi-author"><strong>Rajesh Kumar</strong><span>Businessman</span></div></div>
+    <div class="testi-card"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p class="quote">"My case was handled with great dedication and won successfully."</p><div class="testi-author"><strong>Neha Sharma</strong><span>Teacher</span></div></div>
+    <div class="testi-card"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p class="quote">"Highly recommended for any legal matters. Very reliable advocate."</p><div class="testi-author"><strong>Amit Verma</strong><span>Entrepreneur</span></div></div>
+    <div class="testi-card"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p class="quote">"Handled my property dispute smoothly with great patience and clarity."</p><div class="testi-author"><strong>Sunita Rao</strong><span>Homemaker</span></div></div>
+  </div>
+  <div class="testi-nav">
+    <button id="testiPrev"><i class="fa-solid fa-arrow-left"></i></button>
+    <div class="dots" id="testiDots"></div>
+    <button id="testiNext"><i class="fa-solid fa-arrow-right"></i></button>
+  </div>
+</section>
+
+<!-- ============ FAQ (preview) ============ -->
+<section id="faq">
+  <span class="section-tag" style="display:block;text-align:center;">Got Questions?</span>
+  <h2 class="section-title center">Frequently Asked Questions</h2>
+  <div class="faq-wrap">
+    <div class="faq-list">
+      <div class="faq-item open">
+        <div class="faq-q">How can I schedule a consultation? <i class="fa-solid fa-chevron-down"></i></div>
+        <div class="faq-a"><p>You can call us, message us on WhatsApp, or fill the contact form to book a consultation at a time that suits you.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">What are your consultation fees? <i class="fa-solid fa-chevron-down"></i></div>
+        <div class="faq-a"><p>Consultation fees vary depending on the nature of the case. Contact us for exact details specific to your matter.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Do you handle cases outside my city? <i class="fa-solid fa-chevron-down"></i></div>
+        <div class="faq-a"><p>Yes, we represent clients across district courts, high courts and the Supreme Court of India as required.</p></div>
+      </div>
+    </div>
+    <div class="faq-cta">
+      <div class="icon-circle"><i class="fa-solid fa-scale-balanced"></i></div>
+      <h4>Have More Questions?</h4>
+      <p>Feel free to contact us. We are here to help you with your legal concerns.</p>
+      <a href="#" data-page="faq" class="btn btn-gold" style="margin-bottom:10px;"><i class="fa-solid fa-list"></i> View All FAQs</a><br>
+      <a href="#" data-page="contact" class="btn btn-outline" style="border-color:var(--navy); color:var(--navy);"><i class="fa-solid fa-phone"></i> Contact Us</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT CTA ============ -->
+<section class="contact-section" id="contact-cta">
+  <span class="section-tag">Get In Touch</span>
+  <h2 style="font-size:2rem;color:#fff;margin-bottom:14px;">Ready to talk to an advocate?</h2>
+  <p style="color:#c7cde3;max-width:600px;margin-bottom:26px;">Reach out today for a consultation. We're here to help protect your rights.</p>
+  <a href="#" data-page="contact" class="btn btn-gold"><i class="fa-solid fa-paper-plane"></i> Go to Contact Page</a>
+</section>
+</div>
+<div class="page" id="page-about">
+<section class="page-banner">
+  <h1>About Advocate Gaayatri Jaiswal</h1>
+  <p class="crumbs"><a href="#" data-page="home">Home</a> / About</p>
+</section>
+
+<section id="about-full">
+  <div class="about-wrap">
+    <div class="about-img reveal">
+      <img src="advocate.jpeg" alt="Advocate Photo" class="advocate-photo">
+    </div>
+    <div class="about-text reveal">
+      <span class="section-tag">About Advocate Gaayatri Jaiswal</span>
+      <h2 class="section-title">A Committed Legal Partner</h2>
+      <p>Advocate Gaayatri Jaiswal is a dedicated legal professional with over 5 years of experience in providing ethical, practical, and client-focused legal services. She specializes in Civil, Criminal, Family, Consumer, Service Matters, and School Tribunal cases, offering legal consultation, drafting, documentation, negotiation, and court representation.</p>
+      <p> Holding B.B.A., M.M.S., and LL.B. qualifications, she is also backed by 10+ years of Human Resources experience in the pharmaceutical industry, with expertise in labour laws, industrial relations, and dispute resolution. Her practice is built on integrity, confidentiality, and a commitment to protecting clients' rights while delivering effective legal solutions.</p>
+      <div class="stats">
+        <div class="stat"><h3 data-count="8">0</h3><p>Years of<br>Experience</p></div>
+        <div class="stat"><h3 data-count="500">0</h3><p>Clients<br>Represented</p></div>
+        <div class="stat"><h3 data-count="10">0</h3><p>Practice<br>Areas</p></div>
+        <div class="stat"><h3 data-count="100">0</h3><p>Client<br>Satisfaction</p></div>
+      </div>
+      <div class="courts">
+        <strong>Courts We Practice In:</strong>
+        <p>District Courts | High Courts | Supreme Court of India | Tribunals | NCLT | NCDRC</p>
+      </div>
+      <a href="#" data-page="contact" class="btn btn-gold" style="margin-top:24px;"><i class="fa-solid fa-calendar-check"></i> Book a Consultation</a>
+    </div>
+  </div>
+</section>
+</div>
+<div class="page" id="page-practice">
+<section class="page-banner">
+  <h1>Practice Areas</h1>
+  <p class="crumbs"><a href="#" data-page="home">Home</a> / Practice Areas</p>
+</section>
+
+<section class="practice-areas" id="practice-full">
+  <span class="section-tag" style="display:block;text-align:center;">What We Offer</span>
+  <h2 class="section-title center">Practice Areas</h2>
+  <div class="pa-grid">
+    <div class="pa-card reveal"><div class="pa-icon"><i class="fa-solid fa-gavel"></i></div><h4>Criminal Law</h4><p>Bail, FIR, Trial, Appeals and all criminal matters.</p></div>
+    <div class="pa-card reveal"><div class="pa-icon"><i class="fa-solid fa-file-lines"></i></div><h4>Civil Law</h4><p>Civil suits, disputes, injunctions and more.</p></div>
+    <div class="pa-card reveal"><div class="pa-icon"><i class="fa-solid fa-people-roof"></i></div><h4>Family Law</h4><p>Divorce, child custody, maintenance, etc.</p></div>
+    <div class="pa-card reveal"><div class="pa-icon"><i class="fa-solid fa-building"></i></div><h4>Property Law</h4><p>Property disputes, sale deeds, agreements.</p></div>
+    <div class="pa-card reveal"><div class="pa-icon"><i class="fa-solid fa-handshake"></i></div><h4>Consumer Cases</h4><p>Consumer disputes, complaints and claims.</p></div>
+    <div class="pa-card reveal"><div class="pa-icon"><i class="fa-solid fa-city"></i></div><h4>Corporate Law</h4><p>Company registration, compliance and advisory.</p></div>
+    <div class="pa-card reveal"><div class="pa-icon"><i class="fa-solid fa-pen-nib"></i></div><h4>Documentation</h4><p>Drafting & vetting of agreements, notices.</p></div>
+    <div class="pa-card reveal"><div class="pa-icon"><i class="fa-solid fa-user-tie"></i></div><h4>Legal Consultation</h4><p>Personalized legal advice and guidance.</p></div>
+    <div class="pa-card reveal"><div class="pa-icon"><i class="fa-solid fa-book-quran"></i></div><h4>Muslim Law</h4><p>Nikah, Talaq, Khula, inheritance, etc.</p></div>
+    <div class="pa-card reveal"><div class="pa-icon"><i class="fa-solid fa-scale-balanced"></i></div><h4>Other Services</h4><p>Any other legal services as per your requirement.</p></div>
+  </div>
+</section>
+</div>
+<div class="page" id="page-why">
+<section class="page-banner">
+  <h1>Why Choose Us</h1>
+  <p class="crumbs"><a href="#" data-page="home">Home</a> / Why Choose Us</p>
+</section>
+
+<section class="why-us" id="why-full" style="background:var(--white); color:var(--text-dark);">
+  <h2 class="section-title center" style="color:var(--navy);">What Sets Us Apart</h2>
+  <div class="wc-grid">
+    <div class="wc-item reveal"><div class="wc-icon" style="border-color:var(--gold); color:var(--gold);"><i class="fa-solid fa-user-shield"></i></div><p>Experienced &amp; Dedicated Advocate</p></div>
+    <div class="wc-item reveal"><div class="wc-icon" style="border-color:var(--gold); color:var(--gold);"><i class="fa-solid fa-scale-unbalanced"></i></div><p>Personalized Legal Solutions</p></div>
+    <div class="wc-item reveal"><div class="wc-icon" style="border-color:var(--gold); color:var(--gold);"><i class="fa-solid fa-comments"></i></div><p>Transparent Communication</p></div>
+    <div class="wc-item reveal"><div class="wc-icon" style="border-color:var(--gold); color:var(--gold);"><i class="fa-solid fa-sack-dollar"></i></div><p>Affordable Fees</p></div>
+    <div class="wc-item reveal"><div class="wc-icon" style="border-color:var(--gold); color:var(--gold);"><i class="fa-solid fa-users-line"></i></div><p>Strong Legal Representation</p></div>
+    <div class="wc-item reveal"><div class="wc-icon" style="border-color:var(--gold); color:var(--gold);"><i class="fa-solid fa-heart"></i></div><p>Client-Focused Approach</p></div>
+  </div>
+</section>
+
+<section id="process-full">
+  <span class="section-tag" style="display:block;text-align:center;">How We Work</span>
+  <h2 class="section-title center">Our Process</h2>
+  <div class="process-flow">
+    <div class="process-step reveal"><div class="step-circle"><i class="fa-solid fa-user"></i></div><h5>Step 1</h5><h4>Consultation</h4><p>Share your case details with us.</p></div>
+    <div class="arrow">&#8594;</div>
+    <div class="process-step reveal"><div class="step-circle"><i class="fa-regular fa-file-lines"></i></div><h5>Step 2</h5><h4>Case Analysis</h4><p>We analyze and evaluate your case.</p></div>
+    <div class="arrow">&#8594;</div>
+    <div class="process-step reveal"><div class="step-circle"><i class="fa-solid fa-scale-balanced"></i></div><h5>Step 3</h5><h4>Strategy</h4><p>We create the best legal strategy for you.</p></div>
+    <div class="arrow">&#8594;</div>
+    <div class="process-step reveal"><div class="step-circle"><i class="fa-solid fa-gavel"></i></div><h5>Step 4</h5><h4>Action</h4><p>We take legal action and represent you.</p></div>
+    <div class="arrow">&#8594;</div>
+    <div class="process-step reveal"><div class="step-circle"><i class="fa-solid fa-shield-halved"></i></div><h5>Step 5</h5><h4>Resolution</h4><p>We work for the best possible outcome.</p></div>
+  </div>
+</section>
+</div>
+<div class="page" id="page-testimonials">
+<section class="page-banner">
+  <h1>Testimonials</h1>
+  <p class="crumbs"><a href="#" data-page="home">Home</a> / Testimonials</p>
+</section>
+
+<section class="practice-areas" id="testimonials-full">
+  <span class="section-tag" style="display:block;text-align:center;">Testimonials</span>
+  <h2 class="section-title center">What Clients Say</h2>
+  <div class="testi-track" id="testiTrack2">
+    <div class="testi-card"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p class="quote">"Excellent legal advice and support. Very professional and responsive."</p><div class="testi-author"><strong>Rajesh Kumar</strong><span>Businessman</span></div></div>
+    <div class="testi-card"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p class="quote">"My case was handled with great dedication and won successfully."</p><div class="testi-author"><strong>Neha Sharma</strong><span>Teacher</span></div></div>
+    <div class="testi-card"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p class="quote">"Highly recommended for any legal matters. Very reliable advocate."</p><div class="testi-author"><strong>Amit Verma</strong><span>Entrepreneur</span></div></div>
+    <div class="testi-card"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p class="quote">"Handled my property dispute smoothly with great patience and clarity."</p><div class="testi-author"><strong>Sunita Rao</strong><span>Homemaker</span></div></div>
+    <div class="testi-card"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p class="quote">"Very knowledgeable and always available to answer my questions."</p><div class="testi-author"><strong>Vikram Singh</strong><span>Shop Owner</span></div></div>
+  </div>
+  <div class="testi-nav">
+    <button id="testiPrev2"><i class="fa-solid fa-arrow-left"></i></button>
+    <div class="dots" id="testiDots2"></div>
+    <button id="testiNext2"><i class="fa-solid fa-arrow-right"></i></button>
+  </div>
+</section>
+</div>
+<div class="page" id="page-faq">
+<section class="page-banner">
+  <h1>Frequently Asked Questions</h1>
+  <p class="crumbs"><a href="#" data-page="home">Home</a> / FAQ</p>
+</section>
+
+<section id="faq-full">
+  <div class="faq-wrap">
+    <div class="faq-list">
+      <div class="faq-item open">
+        <div class="faq-q">How can I schedule a consultation? <i class="fa-solid fa-chevron-down"></i></div>
+        <div class="faq-a"><p>You can call us, message us on WhatsApp, or fill the contact form to book a consultation at a time that suits you.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">What are your consultation fees? <i class="fa-solid fa-chevron-down"></i></div>
+        <div class="faq-a"><p>Consultation fees vary depending on the nature of the case. Contact us for exact details specific to your matter.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Do you handle cases outside my city? <i class="fa-solid fa-chevron-down"></i></div>
+        <div class="faq-a"><p>Yes, we represent clients across district courts, high courts and the Supreme Court of India as required.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">How long does a case usually take? <i class="fa-solid fa-chevron-down"></i></div>
+        <div class="faq-a"><p>Timelines depend on the type and complexity of the case. We'll give you a realistic estimate after reviewing your matter.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">What documents should I bring to the first meeting? <i class="fa-solid fa-chevron-down"></i></div>
+        <div class="faq-a"><p>Bring any documents related to your matter &mdash; agreements, notices, FIR copies, or correspondence &mdash; so we can advise you accurately.</p></div>
+      </div>
+    </div>
+    <div class="faq-cta">
+      <div class="icon-circle"><i class="fa-solid fa-scale-balanced"></i></div>
+      <h4>Have More Questions?</h4>
+      <p>Feel free to contact us. We are here to help you with your legal concerns.</p>
+      <a href="#" data-page="contact" class="btn btn-gold"><i class="fa-solid fa-phone"></i> Contact Us</a>
+    </div>
+  </div>
+</section>
+</div>
+<div class="page" id="page-contact">
+<section class="page-banner">
+  <h1>Contact Us</h1>
+  <p class="crumbs"><a href="#" data-page="home">Home</a> / Contact</p>
+</section>
+
+<section class="contact-section" id="contact">
+  <span class="section-tag">Get In Touch</span>
+  <h2 style="font-size:2rem;color:#fff;">Get In Touch</h2>
+  <div class="contact-wrap">
+    <ul class="contact-info">
+      <!-- CONTACT INFO EDITABLE: update phone/email/address below -->
+      <li><i class="fa-solid fa-phone"></i> +91 92848 04469</li>
+      <li><i class="fa-brands fa-whatsapp"></i> +91 92848 04469</li>
+      <li><i class="fa-regular fa-envelope"></i>  adv.gayatrijaiswal06@gmail.com</li>
+      <li><i class="fa-solid fa-location-dot"></i> 4RR4+378 Mumbai, Maharashtra<br>1/17 bhaghirathi house terelane versova andheri west</li>
+      <li><i class="fa-regular fa-clock"></i> Mon - Sat 10:00 AM - 07:00 PM</li>
+    </ul>
+    <div class="contact-form">
+      <!-- ============================================================
+           FORM -> EMAIL SETUP (no backend needed, uses FormSubmit.co)
+           EDITABLE: change the email address after formsubmit.co/ below
+           to send form submissions to a different inbox.
+           NOTE: the very first submission triggers a one-time
+           "Activate Form" confirmation email to that address - click it
+           once, then every future submission is delivered automatically.
+           ============================================================ -->
+      <form id="contactForm" action="https://formsubmit.co/adv.gayatrijaiswal06@gmail.com" method="POST">
+        <!-- hidden config fields for FormSubmit -->
+        <input type="hidden" name="_subject" value="New enquiry from Law Firm website">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_next" value="?sent=true">
+
+        <div class="form-row">
+          <input type="text" name="Full Name" placeholder="Full Name" required>
+          <input type="tel" name="Phone Number" placeholder="Phone Number" required>
+        </div>
+        <div class="form-row">
+          <input type="email" name="Email Address" placeholder="Email Address" required>
+          <input type="text" name="Subject" placeholder="Subject">
+        </div>
+        <textarea name="Message" placeholder="Your Message" required></textarea>
+        <button type="submit" class="btn btn-gold" style="width:100%; justify-content:center;">
+          <i class="fa-solid fa-paper-plane"></i> Send Message
+        </button>
+        <div class="form-msg" id="formMsg"></div>
+      </form>
+    </div>
+  </div>
+  <div class="map-box reveal" style="margin-top:40px;">
+    <h4 style="color:#fff;margin-bottom:14px;">Our Location</h4>
+    <!-- MAP EDITABLE: replace with your Google Maps embed <iframe> if you want a live map -->
+    <div class="map-placeholder"><iframe src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3769.25801520255!2d72.80320663462433!3d19.140179956974567!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMTnCsDA4JzI0LjYiTiA3MsKwNDgnMjAuNSJF!5e0!3m2!1sen!2sin!4v1784718923588!5m2!1sen!2sin" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+  </div>
+</section>
+</div>
+<div class="page" id="page-thankyou">
+<section style="text-align:center; padding:140px 6%;">
+  <i class="fa-solid fa-circle-check" style="font-size:4rem; color:var(--gold); margin-bottom:20px;"></i>
+  <h2 style="font-size:2rem; margin-bottom:14px;">Thank You!</h2>
+  <p style="color:var(--text-muted); max-width:500px; margin:0 auto 30px;">Your message has been sent successfully. We'll get back to you as soon as possible.</p>
+  <a href="#" data-page="home" class="btn btn-gold"><i class="fa-solid fa-house"></i> Back to Home</a>
+</section>
+</div>
+<div class="page" id="page-privacy">
+<section class="page-banner">
+  <h1>Privacy Policy</h1>
+  <p class="crumbs"><a href="#" data-page="home">Home</a> / Privacy Policy</p>
+</section>
+
+<section>
+  <div class="legal-content">
+    
+<span class="updated">Last Updated: July 2026</span>
+<h2>1. Introduction</h2>
+<p>This Privacy Policy explains how Your Law Firm ("we", "us", "our") collects, uses and protects the information you share with us through this website. <!-- EDITABLE: replace with your firm's real policy text --></p>
+
+<h2>2. Information We Collect</h2>
+<ul>
+  <li>Contact details you submit through our contact form (name, phone number, email address, message).</li>
+  <li>Basic technical information such as browser type, for improving the website experience.</li>
+</ul>
+
+<h2>3. How We Use Your Information</h2>
+<p>Information submitted through the contact form is used only to respond to your enquiry and is not sold or shared with third parties for marketing purposes.</p>
+
+<h2>4. Data Security</h2>
+<p>We take reasonable measures to protect the information you share with us, but no method of transmission over the internet is completely secure.</p>
+
+<h2>5. Contact Us</h2>
+<p>If you have any questions about this Privacy Policy, please contact us at info@yourlawfirm.com.</p>
+
+  </div>
+</section>
+</div>
+<div class="page" id="page-terms">
+<section class="page-banner">
+  <h1>Terms & Conditions</h1>
+  <p class="crumbs"><a href="#" data-page="home">Home</a> / Terms & Conditions</p>
+</section>
+
+<section>
+  <div class="legal-content">
+    
+<span class="updated">Last Updated: July 2026</span>
+<h2>1. Acceptance of Terms</h2>
+<p>By accessing this website, you agree to be bound by these Terms & Conditions. <!-- EDITABLE: replace with your firm's real terms --></p>
+
+<h2>2. No Attorney-Client Relationship</h2>
+<p>Use of this website or submission of the contact form does not create an attorney-client relationship. Such a relationship is formed only after a formal engagement is agreed upon.</p>
+
+<h2>3. Use of Content</h2>
+<p>All content on this website is provided for general informational purposes only and should not be treated as a substitute for personalized legal advice.</p>
+
+<h2>4. Limitation of Liability</h2>
+<p>We are not liable for any loss or damage arising from reliance on information published on this website without seeking direct legal counsel.</p>
+
+<h2>5. Governing Law</h2>
+<p>These terms are governed by the laws of India.</p>
+
+  </div>
+</section>
+</div>
+<div class="page" id="page-disclaimer">
+<section class="page-banner">
+  <h1>Disclaimer</h1>
+  <p class="crumbs"><a href="#" data-page="home">Home</a> / Disclaimer</p>
+</section>
+
+<section>
+  <div class="legal-content">
+    
+<span class="updated">Last Updated: July 2026</span>
+<h2>1. Bar Council of India Rules</h2>
+<p>As per the rules of the Bar Council of India, advocates are not permitted to solicit work or advertise. By accessing this website, you acknowledge that you are seeking information about our services of your own accord. <!-- EDITABLE: replace with your firm's real disclaimer --></p>
+
+<h2>2. No Advertisement</h2>
+<p>This website is intended only to provide general information about our practice areas and is not an advertisement or solicitation of work.</p>
+
+<h2>3. No Legal Advice</h2>
+<p>The content of this website is for informational purposes only and does not constitute legal advice. You should consult a qualified advocate for advice specific to your situation.</p>
+
+<h2>4. Third-Party Links</h2>
+<p>We are not responsible for the content of any external websites linked from this site.</p>
+
+  </div>
+</section>
+</div>
+
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="logo" style="margin-bottom:14px;">
+        <img src="logo.jpeg" alt="Logo" class="logo-img">
+        <div class="logo-text"><h1 style="color:#fff;">Advocate Gaayatri Jaiswal</h1><p>Advocates & Legal Consultants</p></div>
+      </div>
+      <p>We are committed to providing the best legal services with honesty, integrity and dedication.</p>
+    </div>
+    <div>
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#" data-page="home">Home</a></li>
+        <li><a href="#" data-page="about">About</a></li>
+        <li><a href="#" data-page="practice">Practice Areas</a></li>
+        <li><a href="#" data-page="why">Why Choose Us</a></li>
+        <li><a href="#" data-page="testimonials">Testimonials</a></li>
+        <li><a href="#" data-page="faq">FAQ</a></li>
+        <li><a href="#" data-page="contact">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Practice Areas</h4>
+      <ul>
+        <li><a href="#" data-page="practice">Criminal Law</a></li>
+        <li><a href="#" data-page="practice">Civil Law</a></li>
+        <li><a href="#" data-page="practice">Family Law</a></li>
+        <li><a href="#" data-page="practice">Property Law</a></li>
+        <li><a href="#" data-page="practice">Consumer Cases</a></li>
+        <li><a href="#" data-page="practice">Corporate Law</a></li>
+        <li><a href="#" data-page="practice">Documentation</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Follow Us</h4>
+      <div class="footer-social">
+        <a href="https://www.facebook.com/share/1FtKc7svSB/"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="https://www.instagram.com/legally_black_attire/"><i class="fa-brands fa-instagram"></i></a>
+        <a href="https://www.linkedin.com/in/gayatri-jaiswal-7b5b5b1a0/"><i class="fa-brands fa-linkedin-in"></i></a>
+        <a href="https://www.youtube.com/"><i class="fa-brands fa-youtube"></i></a>
+        <a href="https://twitter.com/"><i class="fa-brands fa-twitter"></i></a>
+      </div>
+      <h4>Subscribe to our newsletter</h4>
+      <div class="newsletter">
+        <input type="email" placeholder="Enter your email">
+        <button type="button">Subscribe</button>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2026 Advocate Gaayatri Jaiswal. All Rights Reserved.</p>
+    <div class="legal-links">
+      <a href="#" data-page="privacy">Privacy Policy</a>
+      <a href="#" data-page="terms">Terms &amp; Conditions</a>
+      <a href="#" data-page="disclaimer">Disclaimer</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ FLOATING BUTTONS ============ -->
+<div class="floating-btns">
+  <a href="https://wa.me/9284804469" class="wa"><i class="fa-brands fa-whatsapp"></i></a>
+  <a href="tel:+9192848 04469" class="call"><i class="fa-solid fa-phone"></i></a>
+</div>
+
+
+<script>
+
+/* =====================================================================
+   YOUR LAW FIRM - SINGLE FILE SITE SCRIPT
+   Handles: page switching (SPA-style, no reload), mobile menu, FAQ,
+   testimonial sliders, counters, scroll-reveal-on-page-show, contact form.
+   ===================================================================== */
+
+/* ---------- PAGE SWITCHING ---------- */
+function showPage(name){
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const el = document.getElementById('page-' + name);
+  if (el) el.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'auto' });
+
+  document.querySelectorAll('[data-page]').forEach(a => {
+    a.classList.toggle('active', a.dataset.page === name && a.closest('nav.links'));
+  });
+
+  animatePage(name);
+}
+
+document.querySelectorAll('[data-page]').forEach(a => {
+  a.addEventListener('click', (e) => {
+    e.preventDefault();
+    const target = a.dataset.page;
+    showPage(target);
+    if (navLinks) navLinks.classList.remove('active');
+  });
+});
+
+/* ---------- MOBILE MENU ---------- */
+const hamburger = document.getElementById('hamburger');
+const navLinks = document.getElementById('navLinks');
+if (hamburger && navLinks) {
+  hamburger.addEventListener('click', () => navLinks.classList.toggle('active'));
+}
+
+/* ---------- REVEAL + COUNTER ANIMATION ON PAGE SHOW ---------- */
+function animatePage(name){
+  const pageEl = document.getElementById('page-' + name);
+  if (!pageEl) return;
+
+  // fade-in reveal elements
+  const reveals = pageEl.querySelectorAll('.reveal, .pa-card, .wc-item, .process-step');
+  reveals.forEach((el, i) => {
+    el.classList.remove('show');
+    void el.offsetWidth; // restart animation
+    setTimeout(() => el.classList.add('show'), 60 * Math.min(i, 10));
+  });
+
+  // animate counters
+  pageEl.querySelectorAll('[data-count]').forEach(el => {
+    const target = +el.getAttribute('data-count');
+    let current = 0;
+    const step = Math.max(1, target / 60);
+    const tick = () => {
+      current += step;
+      if (current < target) {
+        el.textContent = Math.ceil(current) + (target >= 100 ? '%' : '+');
+        requestAnimationFrame(tick);
+      } else {
+        el.textContent = target + (target >= 100 ? '%' : '+');
+      }
+    };
+    tick();
+  });
+}
+
+/* ---------- FAQ ACCORDION ---------- */
+document.querySelectorAll('.faq-q').forEach(q => {
+  q.addEventListener('click', () => {
+    const item = q.parentElement;
+    const isOpen = item.classList.contains('open');
+    item.parentElement.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  });
+});
+
+/* ---------- TESTIMONIAL SLIDER (generic, supports multiple sliders) ---------- */
+function initSlider(trackId, dotsId, prevId, nextId){
+  const track = document.getElementById(trackId);
+  if (!track) return;
+  const cards = track.children;
+  const dotsWrap = document.getElementById(dotsId);
+  let perView = window.innerWidth <= 768 ? 1 : 3;
+  let index = 0;
+
+  function buildDots(){
+    if (!dotsWrap) return;
+    dotsWrap.innerHTML = '';
+    const totalDots = Math.max(1, cards.length - perView + 1);
+    for (let i = 0; i < totalDots; i++) {
+      const d = document.createElement('span');
+      if (i === index) d.classList.add('active');
+      d.addEventListener('click', () => { index = i; updateSlider(); });
+      dotsWrap.appendChild(d);
+    }
+  }
+  function updateSlider(){
+    perView = window.innerWidth <= 768 ? 1 : 3;
+    const cardWidth = cards[0].getBoundingClientRect().width + 24;
+    track.scrollTo({ left: index * cardWidth, behavior: 'smooth' });
+    if (dotsWrap) [...dotsWrap.children].forEach((d, i) => d.classList.toggle('active', i === index));
+  }
+  const nextBtn = document.getElementById(nextId);
+  const prevBtn = document.getElementById(prevId);
+  if (nextBtn) nextBtn.addEventListener('click', () => {
+    const max = cards.length - perView;
+    index = index < max ? index + 1 : 0;
+    updateSlider();
+  });
+  if (prevBtn) prevBtn.addEventListener('click', () => {
+    const max = cards.length - perView;
+    index = index > 0 ? index - 1 : max;
+    updateSlider();
+  });
+  window.addEventListener('resize', buildDots);
+  buildDots();
+}
+initSlider('testiTrack', 'testiDots', 'testiPrev', 'testiNext');
+initSlider('testiTrack2', 'testiDots2', 'testiPrev2', 'testiNext2');
+
+/* ---------- CONTACT FORM -> EMAIL (FormSubmit.co, no backend needed) ---------- */
+/* EDITABLE: change the email in the form's "action" attribute (search
+   "formsubmit.co/" in this file) to send submissions to a different inbox.
+   NOTE: first-ever submission triggers a one-time "Activate Form" email -
+   click it once, then every future submission is delivered automatically.
+   NOTE: this only works when the file is hosted on a real web server/domain
+   (http/https). Opening the file directly (file://) will NOT send email. */
+const contactForm = document.getElementById('contactForm');
+if (contactForm) {
+  contactForm.addEventListener('submit', function () {
+    const msgBox = document.getElementById('formMsg');
+    if (msgBox) {
+      msgBox.className = 'form-msg success';
+      msgBox.textContent = 'Sending your message...';
+    }
+    // form submits normally to FormSubmit - do not preventDefault
+  });
+}
+
+/* ---------- INITIAL PAGE ON LOAD (handles ?sent=true after form submit) ---------- */
+(function initialLoad(){
+  const params = new URLSearchParams(location.search);
+  if (params.get('sent') === 'true') {
+    showPage('thankyou');
+  } else {
+    showPage('home');
+  }
+})();
+
+</script>
+</body>
+</html>
